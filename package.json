@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "rspress dev",
     "build": "rspress build",
+    "postbuild": "node scripts/check-guides.mjs",
     "preview": "rspress preview"
   },
   "devDependencies": {

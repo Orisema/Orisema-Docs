@@ -11,6 +11,8 @@ npm install
 npm run dev
 ```
 
+Execute `npm run build` antes de abrir um PR. A etapa `postbuild` confere os links dos guias nos três idiomas, compara a versão da página de Infrastructure com a de instalação e preserva os endereços antigos da visão geral. Use `infrastructure/overview.md` para evitar colisão com a rota de `infrastructure.md`.
+
 ## Publicação
 
 Após merge na `main`, o workflow `.github/workflows/deploy-pages.yml` compila e publica o site.

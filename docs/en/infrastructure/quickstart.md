@@ -46,10 +46,13 @@ orisema logs examples/nginx.yaml web
 
 ```sh
 podman inspect --format '{{json .Config.Labels}}' orisema-hello-orisema-web
-podman stop orisema-hello-orisema-web
-podman rm orisema-hello-orisema-web
 ```
 
 **Before removal**, verify `dev.orisema.managed=true`, `dev.orisema.app=hello-orisema` and `dev.orisema.service=web`. Do not remove on mismatch.
+
+```sh
+podman stop orisema-hello-orisema-web
+podman rm orisema-hello-orisema-web
+```
 
 This lab does not validate production, volumes, secrets, backup, remote operation or Docker. See the [compatibility matrix](https://github.com/Orisema/Orisema-Infrastructure/blob/main/docs/COMPATIBILITY.md).
