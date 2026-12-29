@@ -1,0 +1,122 @@
+{
+  "languagesText": {
+    "pt-BR": "Idiomas",
+    "es": "Idiomas"
+  },
+  "themeText": {
+    "pt-BR": "Tema",
+    "es": "Tema"
+  },
+  "versionsText": {
+    "pt-BR": "Versões",
+    "es": "Versiones"
+  },
+  "menuTitle": {
+    "pt-BR": "Menu",
+    "es": "Menú"
+  },
+  "outlineTitle": {
+    "pt-BR": "NESTA PÁGINA",
+    "es": "EN ESTA PÁGINA"
+  },
+  "scrollToTopText": {
+    "pt-BR": "Voltar ao topo",
+    "es": "Volver arriba"
+  },
+  "lastUpdatedText": {
+    "pt-BR": "Última atualização",
+    "es": "Última actualización"
+  },
+  "lastUpdatedAuthorText": {
+    "pt-BR": "por",
+    "es": "por"
+  },
+  "prevPageText": {
+    "pt-BR": "Página anterior",
+    "es": "Página anterior"
+  },
+  "nextPageText": {
+    "pt-BR": "Próxima página",
+    "es": "Página siguiente"
+  },
+  "sourceCodeText": {
+    "pt-BR": "Código-fonte",
+    "es": "Código fuente"
+  },
+  "searchPlaceholderText": {
+    "pt-BR": "Pesquisar",
+    "es": "Buscar"
+  },
+  "searchPanelCancelText": {
+    "pt-BR": "Cancelar",
+    "es": "Cancelar"
+  },
+  "searchNoResultsText": {
+    "pt-BR": "Nenhum resultado",
+    "es": "Sin resultados"
+  },
+  "searchSuggestedQueryText": {
+    "pt-BR": "Tente outras palavras-chave",
+    "es": "Prueba otras palabras clave"
+  },
+  "overview.filterNameText": {
+    "pt-BR": "Filtrar",
+    "es": "Filtrar"
+  },
+  "overview.filterPlaceholderText": {
+    "pt-BR": "Pesquisar API",
+    "es": "Buscar API"
+  },
+  "overview.filterNoResultText": {
+    "pt-BR": "Nenhuma API encontrada",
+    "es": "No se encontró ninguna API"
+  },
+  "openInText": {
+    "pt-BR": "Abrir em {{name}}",
+    "es": "Abrir en {{name}}"
+  },
+  "copyMarkdownText": {
+    "pt-BR": "Copiar Markdown",
+    "es": "Copiar Markdown"
+  },
+  "copyMarkdownLinkText": {
+    "pt-BR": "Copiar link do Markdown",
+    "es": "Copiar enlace de Markdown"
+  },
+  "editLinkText": {
+    "pt-BR": "Editar esta página",
+    "es": "Editar esta página"
+  },
+  "codeButtonGroupCopyButtonText": {
+    "pt-BR": "Copiar código",
+    "es": "Copiar código"
+  },
+  "codeButtonGroupWrapButtonText": {
+    "pt-BR": "Alternar quebra de linha",
+    "es": "Alternar ajuste de línea"
+  },
+  "notFoundText": {
+    "pt-BR": "PÁGINA NÃO ENCONTRADA",
+    "es": "PÁGINA NO ENCONTRADA"
+  },
+  "takeMeHomeText": {
+    "pt-BR": "Voltar ao início",
+    "es": "Volver al inicio"
+  },
+  "promptCopyText": {
+    "pt-BR": "Copiar instrução",
+    "es": "Copiar instrucción"
+  },
+  "promptCopiedText": {
+    "pt-BR": "Copiado",
+    "es": "Copiado"
+  },
+  "promptExpandText": {
+    "pt-BR": "Expandir",
+    "es": "Expandir"
+  },
+  "promptCollapseText": {
+    "pt-BR": "Recolher",
+    "es": "Contraer"
+  }
+}

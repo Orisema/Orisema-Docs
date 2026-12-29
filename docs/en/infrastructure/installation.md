@@ -1,34 +1,48 @@
 # Installation and verification
 
-> **Experimental — do not use in production.** Adapted from [INSTALLATION.md](https://github.com/Orisema/Orisema-Infrastructure/blob/main/docs/INSTALLATION.md), Alpha 5.
+> **Experimental. Use only in a disposable lab.**
 
-The documented experimental release is **v0.1.0-alpha.5** (October 31, 2026). Linux AMD64 and ARM64 artifacts are provided, but native ARM64 execution still needs validation. Podman on Linux is the only supported runtime.
+[v0.1.0-beta.2](https://github.com/Orisema/Orisema-Infrastructure/releases/tag/v0.1.0-beta.2) · Linux / Podman
 
-## Download and verify
+Installation was tested on Linux AMD64. The ARM64 binary was cross-built and inspected without native testing. Install Podman separately and use the same account throughout the lab.
 
-```sh
-version=v0.1.0-alpha.5
-arch=amd64
-curl -fLO "https://github.com/Orisema/Orisema-Infrastructure/releases/download/${version}/orisema_linux_${arch}.tar.gz"
-curl -fLO "https://github.com/Orisema/Orisema-Infrastructure/releases/download/${version}/checksums.txt"
-grep " orisema_linux_${arch}.tar.gz$" checksums.txt | sha256sum --check
-```
+## Per-user installation
 
-**Stop if verification fails.** SHA-256 detects mismatches, but this Alpha pipeline does not sign artifacts or provide provenance attestations.
+Start in an empty directory with curl, Cosign, an authenticated GitHub CLI and GNU utilities. Review the script before running it. The installer checks the checksum signature, archive hash and GitHub attestation. Stop on any error.
 
 ```sh
-tar -xzf "orisema_linux_${arch}.tar.gz"
-./orisema version
-sudo install -m 0755 orisema /usr/local/bin/orisema
-orisema version
+version=v0.1.0-beta.2
+curl -fsSLo install.sh "https://raw.githubusercontent.com/Orisema/Orisema-Infrastructure/${version}/install.sh" && less install.sh
 ```
 
-Install Podman separately. Always run Orisema as the same user: rootless and rootful Podman have separate container stores.
+```sh
+sh install.sh --version "v0.1.0-beta.2" --user &&
+  "${XDG_BIN_HOME:-$HOME/.local/bin}/orisema" version
+```
+
+Check the version and commit below. Add the executable directory to PATH for the quick start.
+
+```text
+Version: v0.1.0-beta.2
+Commit: 554103cb094a415fca6970ac79c7ab5cb4a3a661
+```
+
+```sh
+export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
+```
+
+Beta 1 cannot read journals containing v4 records, even closed ones. Preserve the original directory and a compatible binary.
+
+[Compatibility and recovery](https://github.com/Orisema/Orisema-Infrastructure/blob/v0.1.0-beta.2/docs/COMPATIBILITY.md#beta-2-store-compatibility) · [Quick start](./quickstart.md)
 
 ## Uninstall
 
+Review the script before removing the executable. Containers and journals are preserved.
+
 ```sh
-sudo rm /usr/local/bin/orisema
+curl -fsSLo uninstall.sh https://raw.githubusercontent.com/Orisema/Orisema-Infrastructure/v0.1.0-beta.2/uninstall.sh && less uninstall.sh
 ```
 
-Removing the binary **does not** remove containers. Read the [full source guide](https://github.com/Orisema/Orisema-Infrastructure/blob/main/docs/INSTALLATION.md) before operating.
+```sh
+sh uninstall.sh --user
+```

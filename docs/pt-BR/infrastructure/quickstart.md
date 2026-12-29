@@ -1,6 +1,6 @@
 # Primeiros passos em laboratório
 
-> **Somente host Linux descartável.** Este guia adapta [QUICKSTART.md](https://github.com/Orisema/Orisema-Infrastructure/blob/main/docs/QUICKSTART.md). Confirme que a porta 8080 está livre.
+> **Somente host Linux descartável.** Este guia adapta [QUICKSTART.md](https://github.com/Orisema/Orisema-Infrastructure/blob/v0.1.0-beta.2/docs/QUICKSTART.md). Confirme que a porta 8080 está livre.
 
 Requisitos: Linux AMD64 ou ARM64, binário verificado, Podman, checkout do repositório e acesso à imagem `docker.io/library/nginx:1.27`. Execute todos os comandos com o **mesmo usuário**.
 
@@ -24,8 +24,14 @@ Em host limpo, espere `CREATE`. Interrompa em `DRIFT` ou `REVIEW`: o Orisema nã
 
 ## 3. Implantar com confirmação explícita
 
+Inicialize o journal em um caminho absoluto reservado para este laboratório. Se a inicialização falhar, pare. Use o mesmo diretório no deploy e preserve os registros para diagnóstico.
+
 ```sh
-orisema deploy examples/nginx.yaml
+orisema operation init --journal /tmp/orisema-quickstart-operations
+```
+
+```sh
+orisema deploy --journal /tmp/orisema-quickstart-operations examples/nginx.yaml
 # Revise o plano e digite exatamente: DEPLOY
 ```
 
@@ -46,10 +52,13 @@ orisema logs examples/nginx.yaml web
 
 ```sh
 podman inspect --format '{{json .Config.Labels}}' orisema-hello-orisema-web
-podman stop orisema-hello-orisema-web
-podman rm orisema-hello-orisema-web
 ```
 
 **Antes de remover**, confirme os labels `dev.orisema.managed=true`, `dev.orisema.app=hello-orisema` e `dev.orisema.service=web`. Não remova se não corresponderem.
+
+```sh
+podman stop orisema-hello-orisema-web
+podman rm orisema-hello-orisema-web
+```
 
 Este laboratório não valida produção, volumes, segredos, backup, operação remota ou Docker. Consulte a [matriz de compatibilidade](https://github.com/Orisema/Orisema-Infrastructure/blob/main/docs/COMPATIBILITY.md).
