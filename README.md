@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Execute `npm run build` antes de abrir um PR. A etapa `postbuild` confere os links dos guias nos três idiomas, compara a versão da página de Infrastructure com a de instalação e preserva os endereços antigos da visão geral. Use `infrastructure/overview.md` para evitar colisão com a rota de `infrastructure.md`.
+Execute `npm run build` antes de abrir um PR. A etapa `postbuild` confere os links dos guias nos três idiomas, compara a versão da página de Infrastructure com a de instalação e preserva os endereços antigos da visão geral. Também compara a sequência de comandos dos três guias com a referência da Beta 2, sem executar o deploy. Use `infrastructure/overview.md` para evitar colisão com a rota de `infrastructure.md`.
 
 ## Publicação
 

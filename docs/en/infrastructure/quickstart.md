@@ -1,6 +1,6 @@
 # Quick start on a disposable Linux host
 
-> **Disposable Linux host only.** Adapted from [QUICKSTART.md](https://github.com/Orisema/Orisema-Infrastructure/blob/main/docs/QUICKSTART.md). Ensure port 8080 is free.
+> **Disposable Linux host only.** Adapted from [QUICKSTART.md](https://github.com/Orisema/Orisema-Infrastructure/blob/v0.1.0-beta.2/docs/QUICKSTART.md). Ensure port 8080 is free.
 
 Requirements: Linux AMD64 or ARM64, verified binary, Podman, repository checkout and access to `docker.io/library/nginx:1.27`. Run all commands as the **same user**.
 
@@ -24,8 +24,14 @@ On a clean host, expect `CREATE`. Stop on `DRIFT` or `REVIEW`; Orisema does not 
 
 ## 3. Deploy with explicit approval
 
+Initialize the journal at an absolute path reserved for this lab. Stop if initialization fails. Use the same directory for deployment and keep the records for diagnostics.
+
 ```sh
-orisema deploy examples/nginx.yaml
+orisema operation init --journal /tmp/orisema-quickstart-operations
+```
+
+```sh
+orisema deploy --journal /tmp/orisema-quickstart-operations examples/nginx.yaml
 # Review the plan and type exactly: DEPLOY
 ```
 
